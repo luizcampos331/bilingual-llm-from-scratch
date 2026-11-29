@@ -171,7 +171,93 @@ def mission_01(lang: str) -> str:
     return page(mission_number("01", color) + "".join(lines) + "".join(annotations))
 
 
-COVERS = {"00": ("00-manifesto", mission_00), "01": ("01-bigram", mission_01)}
+# --- Mission 02: the real loss curve of the micrograd MLP, 20 train_steps -----------
+
+NOTES_02 = {
+    "en": {"under": "downhill, step by step", "start": "random weights",
+           "end": ("after 19", "updates"), "top": "41 parameters", "step": "step"},
+    "pt": {"under": "ladeira abaixo", "start": "pesos aleatórios",
+           "end": ("depois de 19", "ajustes"), "top": "41 parâmetros", "step": "passo"},
+}
+
+
+def loss_curve() -> tuple[list[float], int]:
+    """Run the Mission 2 run.py setup (seed 42, MLP(3, [4, 4, 1]), lr 0.05) and return the 20 losses and the parameter count."""
+    mission = REPO_ROOT / "missions" / "02-micrograd"
+    sys.path.insert(0, str(mission / "src"))
+    import random  # noqa: E402
+
+    from mlp import MLP  # noqa: E402
+    from train import train_step  # noqa: E402
+
+    random.seed(42)
+    mlp = MLP(3, [4, 4, 1])
+    xs = [[2, 3, -1], [3, -1, 0.5], [0.5, 1, 1], [1, 1, -1]]
+    ys = [1, -1, -1, 1]
+    return [train_step(mlp, xs, ys, 0.05).data for _ in range(20)], len(mlp.parameters())
+
+
+def mission_02(lang: str) -> str:
+    color = LANG_COLOR[lang]
+    notes = NOTES_02[lang]
+    hand = f'font-family="{HAND}" fill="{color}" font-weight="700"'
+    stroke = f'fill="none" stroke="{color}" stroke-width="4" stroke-linecap="round"'
+    mono = f'font-family="{MONO}" font-size="30" fill="{INK}"'
+    small = f'font-family="{MONO}" font-size="24" fill="{FAINT_INK}" font-weight="500"'
+    losses, n_params = loss_curve()
+    assert n_params == 41 and all(b < a for a, b in zip(losses, losses[1:]))
+
+    x0, x1, y0, y1, top_loss = 660, 1460, 720, 270, 5.5  # plot box: step 0..19, loss 0..5.5
+
+    def px(step: int) -> float:
+        return x0 + step * (x1 - x0) / (len(losses) - 1)
+
+    def py(loss: float) -> float:
+        return y0 - loss / top_loss * (y0 - y1)
+
+    lines = [f'<text x="540" y="186" {mono} font-weight="700">&gt;&gt;&gt; train_step(mlp, xs, ys, 0.05)</text>',
+             f'<path d="M {x0 - 30} {y1 - 20} L {x0 - 30} {y0 + 16} L {x1 + 30} {y0 + 16}" fill="none" '
+             f'stroke="{INK}" stroke-width="2.5"/>',
+             f'<text x="{x0 - 44}" y="{y1 - 4}" text-anchor="end" {small}>loss</text>',
+             f'<text x="{x1 + 44}" y="{y0 + 24}" {small}>{notes["step"]}</text>']
+    for tick in range(0, 6):
+        lines.append(f'<text x="{x0 - 44}" y="{py(tick) + 8:.1f}" text-anchor="end" {small}>{tick}</text>')
+    for step in (0, 5, 10, 15, 19):
+        lines.append(f'<text x="{px(step):.1f}" y="{y0 + 60}" text-anchor="middle" {small}>{step}</text>')
+    points = " ".join(f"{px(i):.1f},{py(loss):.1f}" for i, loss in enumerate(losses))
+    lines.append(f'<polyline points="{points}" fill="none" stroke="{INK}" stroke-opacity="0.55" stroke-width="3"/>')
+    for i, loss in enumerate(losses):
+        lines.append(f'<circle cx="{px(i):.1f}" cy="{py(loss):.1f}" r="{8 if i in (0, 19) else 6}" fill="{INK}" '
+                     f'fill-opacity="{0.9 if i in (0, 19) else 0.6}"/>')
+    lines.append(f'<text x="{px(0) + 24:.1f}" y="{py(losses[0]) + 10:.1f}" {mono} font-weight="700">{losses[0]:.4f}</text>')
+    lines.append(f'<text x="{px(19) - 54:.1f}" y="{py(losses[19]) - 22:.1f}" text-anchor="end" {mono} '
+                 f'font-weight="700">{losses[19]:.4f}</text>')
+
+    sx, sy = px(0), py(losses[0])
+    ex, ey = px(19), py(losses[19])
+    annotations = [
+        # under the number
+        f'<text x="196" y="470" {hand} font-size="50" transform="rotate(-4 196 470)">{notes["under"]}</text>',
+        # arrow to the first point: the loss before any update
+        f'<text x="860" y="330" {hand} font-size="44" transform="rotate(-3 860 330)">{notes["start"]}</text>',
+        f'<path d="M 850 316 C 800 318, 730 312, {sx + 18:.0f} {sy + 22:.0f}" {stroke}/>',
+        f'<path d="M {sx + 40:.0f} {sy + 16:.0f} L {sx + 18:.0f} {sy + 22:.0f} L {sx + 34:.0f} {sy + 38:.0f}" {stroke}/>',
+        # sketchy circle around the last point, with a note
+        f'<ellipse cx="{ex:.0f}" cy="{ey:.0f}" rx="34" ry="30" transform="rotate(-8 {ex:.0f} {ey:.0f})" {stroke} stroke-width="3.5"/>',
+        f'<ellipse cx="{ex + 3:.0f}" cy="{ey - 2:.0f}" rx="40" ry="34" transform="rotate(5 {ex:.0f} {ey:.0f})" {stroke} stroke-width="2"/>',
+        f'<text x="1560" y="540" text-anchor="end" {hand} font-size="44" transform="rotate(-3 1560 540)">{notes["end"][0]}</text>',
+        f'<text x="1560" y="586" text-anchor="end" {hand} font-size="44" transform="rotate(-3 1560 586)">{notes["end"][1]}</text>',
+        f'<path d="M 1500 606 C 1494 630, 1482 650, {ex + 6:.0f} {ey - 40:.0f}" {stroke}/>',
+        f'<path d="M {ex - 8:.0f} {ey - 58:.0f} L {ex + 6:.0f} {ey - 40:.0f} L {ex + 22:.0f} {ey - 56:.0f}" {stroke}/>',
+        # context note in the top-right corner, inside Medium's preview crop
+        f'<text x="1560" y="160" text-anchor="end" {hand} font-size="46" '
+        f'transform="rotate(-2 1560 160)">{notes["top"]}</text>',
+    ]
+    return page(mission_number("02", color) + "".join(lines) + "".join(annotations))
+
+
+COVERS = {"00": ("00-manifesto", mission_00), "01": ("01-bigram", mission_01),
+          "02": ("02-micrograd", mission_02)}
 
 
 def render_png(svg: str, png_path: Path) -> None:
