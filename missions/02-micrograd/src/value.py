@@ -26,8 +26,8 @@ class Value:
         return out
 
     def __mul__(self, other: "Value | float") -> "Value":
+        """Return a new Value whose data is self.data * other.data; a plain number is wrapped in a Value first, and on backward each side gets the other's data times the grad."""
         other = other if isinstance(other, Value) else Value(other)
-        """Return a new Value whose data is self.data * other.data."""
         out = Value(self.data * other.data, (self, other))
 
         def _backward():
