@@ -20,3 +20,16 @@ class TestMLP:
         result = mlp([2.0, 3.0, -1.0])
         assert len(result) == 1
         assert isinstance(result[0], Value)
+
+    def test_mlp_parameters_are_the_parameters_of_each_layer_in_order(self):
+        """Given MLP(1, [2, 1]), expect parameters() to return 7 Values: the first layer's 4 (2 neurons with 1 weight and 1 bias each), then the last layer's 3 (1 neuron with 2 weights and 1 bias), the same objects, not copies."""
+        mlp = MLP(1, [2, 1])
+        parameters = mlp.parameters()
+        assert len(parameters) == 7
+        assert parameters[0] is mlp.layers[0].neurons[0].w[0]
+        assert parameters[1] is mlp.layers[0].neurons[0].b
+        assert parameters[2] is mlp.layers[0].neurons[1].w[0]
+        assert parameters[3] is mlp.layers[0].neurons[1].b
+        assert parameters[4] is mlp.layers[1].neurons[0].w[0]
+        assert parameters[5] is mlp.layers[1].neurons[0].w[1]
+        assert parameters[6] is mlp.layers[1].neurons[0].b

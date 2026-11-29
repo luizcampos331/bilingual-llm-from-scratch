@@ -20,3 +20,7 @@ class MLP:
         for layer in self.layers:
             x = layer(x)
         return x
+
+    def parameters(self) -> list[Value]:
+        """Return every Value the training loop must adjust in this MLP: the parameters of each layer, in order, in one flat list."""
+        return [param for layer in self.layers for param in layer.parameters()]
