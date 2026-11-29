@@ -17,3 +17,7 @@ class Neuron:
     def __call__(self, x: Sequence[float | Value]) -> Value:
         """Multiply each input by its weight, add them all up with the bias b, and return the tanh of that sum as a Value."""
         return sum((wi * xi for wi, xi in zip(self.w, x)), self.b).tanh()
+
+    def parameters(self) -> list[Value]:
+        """Return every Value the training loop must adjust in this neuron: a new list with the weights in w followed by the bias b (the same objects, not copies)."""
+        return self.w + [self.b]

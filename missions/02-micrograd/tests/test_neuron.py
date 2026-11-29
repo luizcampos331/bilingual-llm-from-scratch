@@ -21,3 +21,12 @@ class TestNeuron:
         result = neuron([2])
         assert isinstance(result, Value)
         assert result.data == pytest.approx(0.7071, abs=1e-4)
+
+    def test_neuron_parameters_are_its_weights_then_its_bias(self):
+        """Given Neuron(2), expect parameters() to return a list with 3 Values: w[0], w[1] and b, in that order (the same objects, not copies)."""
+        neuron = Neuron(2)
+        parameters = neuron.parameters()
+        assert len(parameters) == 3
+        assert parameters[0] is neuron.w[0]
+        assert parameters[1] is neuron.w[1]
+        assert parameters[2] is neuron.b
