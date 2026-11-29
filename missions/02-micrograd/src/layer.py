@@ -16,3 +16,7 @@ class Layer:
     def __call__(self, x: Sequence[float | Value]) -> list[Value]:
         """Give the same inputs x to every neuron and return their outputs as a list of Values, one per neuron."""
         return [neuron(x) for neuron in self.neurons]
+
+    def parameters(self) -> list[Value]:
+        """Return every Value the training loop must adjust in this layer: the parameters of each neuron, in order, in one flat list."""
+        return [param for neuron in self.neurons for param in neuron.parameters()]

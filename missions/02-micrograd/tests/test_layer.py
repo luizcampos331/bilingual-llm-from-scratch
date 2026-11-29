@@ -20,3 +20,18 @@ class TestLayer:
         assert len(result) == 3
         for value in result:
             assert isinstance(value, Value)
+
+    def test_layer_parameters_are_the_parameters_of_each_neuron_in_order(self):
+        """Given Layer(2, 3), expect parameters() to return 9 Values (3 neurons with 2 weights and 1 bias each): the first neuron's parameters, then the second's, then the third's (the same objects, not copies)."""
+        layer = Layer(2, 3)
+        parameters = layer.parameters()
+        assert len(parameters) == 9
+        assert parameters[0] is layer.neurons[0].w[0]
+        assert parameters[1] is layer.neurons[0].w[1]
+        assert parameters[2] is layer.neurons[0].b
+        assert parameters[3] is layer.neurons[1].w[0]
+        assert parameters[4] is layer.neurons[1].w[1]
+        assert parameters[5] is layer.neurons[1].b
+        assert parameters[6] is layer.neurons[2].w[0]
+        assert parameters[7] is layer.neurons[2].w[1]
+        assert parameters[8] is layer.neurons[2].b
