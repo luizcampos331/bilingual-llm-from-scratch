@@ -16,10 +16,12 @@ class MLP:
             Layer(layer_sizes[i], layer_sizes[i + 1]) for i in range(len(nouts))
         ]
 
-    def __call__(self, x: Sequence[float | Value]) -> Sequence[float | Value]:
-        for layer in self.layers:
-            x = layer(x)
-        return x
+    def __call__(self, x: Sequence[float | Value]) -> list[Value]:
+        """Pass x through each layer in order, feeding each layer the outputs of the one before, and return the outputs of the last layer."""
+        outputs = self.layers[0](x)
+        for layer in self.layers[1:]:
+            outputs = layer(outputs)
+        return outputs
 
     def parameters(self) -> list[Value]:
         """Return every Value the training loop must adjust in this MLP: the parameters of each layer, in order, in one flat list."""
