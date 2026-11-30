@@ -1,6 +1,6 @@
 # Como uma máquina aprende: backpropagation do zero, um número de cada vez
 
-*Série "LLM Bilíngue do Zero" · Artigo 2 · [Read in English](en.md)*
+*Série "LLM Bilíngue do Zero" · Artigo 2 · [Read in English](en.md) · [Publicado no Medium](https://medium.com/@luizcampos331/como-uma-m%C3%A1quina-aprende-backpropagation-do-zero-um-n%C3%BAmero-de-cada-vez-2f12f974223c)*
 
 ![Uma página de caderno de laboratório com a curva real de loss da minha rede neural minúscula: 5,2305 com pesos aleatórios, caindo a cada passo até 0,0903 depois de 19 ajustes, 41 parâmetros](cover-pt.png)
 

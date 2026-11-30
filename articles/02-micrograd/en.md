@@ -1,6 +1,6 @@
 # How a machine learns: backpropagation from scratch, one number at a time
 
-*Series "Bilingual LLM from Scratch" · Article 2 · [Leia em português](pt.md)*
+*Series "Bilingual LLM from Scratch" · Article 2 · [Leia em português](pt.md) · [Published on Medium](https://medium.com/@luizcampos331/how-a-machine-learns-backpropagation-from-scratch-one-number-at-a-time-408d459b601a)*
 
 ![A lab notebook page with the real loss curve of my tiny neural network: 5.2305 with random weights, going down every step to 0.0903 after 19 updates, 41 parameters](cover-en.png)
 

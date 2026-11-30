@@ -26,7 +26,7 @@ Read the full manifesto on Medium: [English](https://medium.com/@luizcampos331/i
 |---|---|---|---|---|
 | 0 | Manifesto and repository | — | [Medium](https://medium.com/@luizcampos331/im-building-an-llm-from-scratch-in-public-in-two-languages-b6f25d06731b) · [source](articles/00-manifesto/en.md) | [Medium](https://medium.com/@luizcampos331/vou-construir-um-llm-do-zero-em-p%C3%BAblico-e-em-dois-idiomas-eb6d93bb0ca1) · [source](articles/00-manifesto/pt.md) |
 | 1 | Count-based bigram model (pure Python) | [code](missions/01-bigram/) | [Medium](https://medium.com/@luizcampos331/what-an-llm-really-does-with-nothing-but-counting-f6cf7a1e724d) · [source](articles/01-bigram/en.md) | [Medium](https://medium.com/@luizcampos331/o-que-um-llm-faz-de-verdade-s%C3%B3-contando-letras-7862ac08038b) · [source](articles/01-bigram/pt.md) |
-| 2 | Micrograd: gradients and backpropagation | | | |
+| 2 | Micrograd: gradients and backpropagation | [code](missions/02-micrograd/) | [Medium](https://medium.com/@luizcampos331/how-a-machine-learns-backpropagation-from-scratch-one-number-at-a-time-408d459b601a) · [source](articles/02-micrograd/en.md) | [Medium](https://medium.com/@luizcampos331/como-uma-m%C3%A1quina-aprende-backpropagation-do-zero-um-n%C3%BAmero-de-cada-vez-2f12f974223c) · [source](articles/02-micrograd/pt.md) |
 | 3 | Tensors and a first neural network (PyTorch) | | | |
 | 4 | BPE tokenizer | | | |
 | 5 | Attention | | | |
