@@ -110,7 +110,7 @@ O `build` só adiciona um nó depois de ter adicionado todos os pais dele. Perco
 
 ## A ponte com OOP
 
-Esta é a missão mais orientada a objetos do projeto. A sobrecarga de operadores (`__add__`, `__mul__`) transforma aritmética comum numa árvore de objetos, cada nó carrega o próprio comportamento num closure, e o `backward()` é um percurso de grafo. Se você já usou npm, é o mesmo problema de instalar pacotes na ordem das dependências, só que percorrido ao contrário.
+Esta é a missão mais orientada a objetos do projeto. A sobrecarga de operadores (`__add__`, `__mul__`) transforma aritmética comum numa árvore de objetos, cada nó carrega o próprio comportamento num closure, e o `backward()` é um percurso de grafo. É o mesmo problema de instalar pacotes na ordem das dependências, só que percorrido ao contrário.
 
 A rede em cima disso é composição pura. Um `Neuron` tem um peso por entrada mais um bias, todos `Value`s, e devolve `tanh(w1*x1 + ... + wn*xn + b)`. Uma `Layer` é uma lista de neurônios que recebem as mesmas entradas. Um `MLP` (multi-layer perceptron, ou perceptron de várias camadas) é uma lista de camadas em que as saídas de uma são as entradas da próxima. Cada classe tem um método `parameters()` que só pergunta para as suas partes:
 

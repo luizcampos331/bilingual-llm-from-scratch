@@ -110,7 +110,7 @@ def backward(self) -> None:
 
 ## The OOP bridge
 
-This is the most object-oriented mission of the project. Operator overloading (`__add__`, `__mul__`) turns ordinary arithmetic into a tree of objects, each node carries its own behavior as a closure, and `backward()` is a graph traversal. If you have used npm, it is the same problem as installing packages in dependency order, just walked in reverse.
+This is the most object-oriented mission of the project. Operator overloading (`__add__`, `__mul__`) turns ordinary arithmetic into a tree of objects, each node carries its own behavior as a closure, and `backward()` is a graph traversal. It is the same problem as installing packages in dependency order, just walked in reverse.
 
 The network on top of it is pure composition. A `Neuron` has one weight per input plus a bias, all `Value`s, and returns `tanh(w1*x1 + ... + wn*xn + b)`. A `Layer` is a list of neurons that receive the same inputs. An `MLP` (multi-layer perceptron) is a list of layers where the outputs of one are the inputs of the next. Each class has a `parameters()` method that just asks its parts:
 
