@@ -28,3 +28,7 @@ class Vocabulary:
     def size(self) -> int:
         """Return the number of tokens in the vocabulary, counting START (V in the makemore video)."""
         return len(self.stoi)
+
+    def encode(self, char: str) -> int:
+        """Return the index of char, ignoring case."""
+        return self.stoi[char.lower()]

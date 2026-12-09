@@ -25,3 +25,8 @@ class TestVocabulary:
         assert vocabulary.itos[vocabulary.stoi["a"]] == "a"
         assert vocabulary.itos[vocabulary.stoi["e"]] == "e"
         assert vocabulary.itos[vocabulary.stoi["m"]] == "m"
+
+    def test_encode_ignores_case(self):
+        """Given the names ["emma"], expect encode("M") and encode("m") to both be 3."""
+        vocabulary = Vocabulary(["emma"])
+        assert vocabulary.encode("M") == vocabulary.encode("m") == 3
