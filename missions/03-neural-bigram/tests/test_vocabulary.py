@@ -16,3 +16,12 @@ class TestVocabulary:
         """Given the names ["emma"], expect size to be 4 (".", "a", "e", "m")."""
         vocabulary = Vocabulary(["emma"])
         assert vocabulary.size == 4
+
+    def test_itos_is_the_inverse_of_stoi(self):
+        """Given the names ["emma"], expect itos to be {0: ".", 1: "a", 2: "e", 3: "m"}, so itos[stoi[c]] == c for every character."""
+        vocabulary = Vocabulary(["emma"])
+        assert vocabulary.itos == {0: START, 1: "a", 2: "e", 3: "m"}
+        assert vocabulary.itos[vocabulary.stoi[START]] == START
+        assert vocabulary.itos[vocabulary.stoi["a"]] == "a"
+        assert vocabulary.itos[vocabulary.stoi["e"]] == "e"
+        assert vocabulary.itos[vocabulary.stoi["m"]] == "m"

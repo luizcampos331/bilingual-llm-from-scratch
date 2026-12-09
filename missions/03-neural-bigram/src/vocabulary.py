@@ -22,6 +22,7 @@ class Vocabulary:
                 chars.add(char)
 
         self.stoi.update({char: i for i, char in enumerate(sorted(chars), start=1)})
+        self.itos = {i: char for char, i in self.stoi.items()}
 
     @property
     def size(self) -> int:
