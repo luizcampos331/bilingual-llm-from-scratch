@@ -22,3 +22,8 @@ class Vocabulary:
                 chars.add(char)
 
         self.stoi.update({char: i for i, char in enumerate(sorted(chars), start=1)})
+
+    @property
+    def size(self) -> int:
+        """Return the number of tokens in the vocabulary, counting START (V in the makemore video)."""
+        return len(self.stoi)
