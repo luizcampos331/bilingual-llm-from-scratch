@@ -11,7 +11,8 @@ def build_dataset(
 
     Each name is wrapped with START (".") at both ends, like Mission 1. For every consecutive pair,
     xs gets the index of the current character and ys gets the index of the next one. The indices
-    come from the given vocabulary, never from a vocabulary rebuilt from the names. The pairs of all
+    come from vocabulary.encode on the given vocabulary, never from a vocabulary rebuilt from the
+    names, so case is ignored: "Emma" gives the same pairs as "emma". The pairs of all
     names go into the same xs and ys, so a name of n letters adds n + 1 pairs.
 
     Example: with the vocabulary of ["emma"] (stoi = {".": 0, "a": 1, "e": 2, "m": 3}),

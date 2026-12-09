@@ -32,3 +32,10 @@ class TestBuildDataset:
         assert ys.dtype == torch.int64
         assert xs.shape == (5,)
         assert ys.shape == (5,)
+
+    def test_names_are_lowercased_like_in_mission_1(self):
+        """Given names ["Emma"] and the vocabulary of ["emma"], expect the same xs and ys as for names ["emma"]: xs == [0, 2, 3, 3, 1], ys == [2, 3, 3, 1, 0]. This holds only while build_dataset maps characters through vocabulary.encode, which ignores case."""
+        vocabulary = Vocabulary(["emma"])
+        xs, ys = build_dataset(["Emma"], vocabulary)
+        assert torch.equal(xs, torch.tensor([0, 2, 3, 3, 1]))
+        assert torch.equal(ys, torch.tensor([2, 3, 3, 1, 0]))
