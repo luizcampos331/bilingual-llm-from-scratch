@@ -10,3 +10,10 @@ class TestBuildDataset:
         xs, ys = build_dataset(["emma"], vocabulary)
         assert torch.equal(xs, torch.tensor([0, 2, 3, 3, 1]))
         assert torch.equal(ys, torch.tensor([2, 3, 3, 1, 0]))
+
+    def test_ama_with_the_emma_vocabulary_keeps_m_at_index_three(self):
+        """Given names ["ama"] and the vocabulary of ["emma"] (so "e" still takes index 2 and "m" is 3), expect xs == [0, 1, 3, 1] and ys == [1, 3, 1, 0]."""
+        vocabulary = Vocabulary(["emma"])
+        xs, ys = build_dataset(["ama"], vocabulary)
+        assert torch.equal(xs, torch.tensor([0, 1, 3, 1]))
+        assert torch.equal(ys, torch.tensor([1, 3, 1, 0]))

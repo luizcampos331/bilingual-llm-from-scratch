@@ -10,10 +10,12 @@ def build_dataset(
     """Return (xs, ys), two tensors with one entry per bigram of the names.
 
     Each name is wrapped with START (".") at both ends, like Mission 1. For every consecutive pair,
-    xs gets the index of the current character and ys gets the index of the next one.
+    xs gets the index of the current character and ys gets the index of the next one. The indices
+    come from the given vocabulary, never from a vocabulary rebuilt from the names.
 
     Example: with the vocabulary of ["emma"] (stoi = {".": 0, "a": 1, "e": 2, "m": 3}),
-    names ["emma"] give xs = [0, 2, 3, 3, 1] and ys = [2, 3, 3, 1, 0].
+    names ["emma"] give xs = [0, 2, 3, 3, 1] and ys = [2, 3, 3, 1, 0];
+    names ["ama"] give xs = [0, 1, 3, 1] and ys = [1, 3, 1, 0] ("m" stays at 3).
     """
     xs = list[int]()
     ys = list[int]()
