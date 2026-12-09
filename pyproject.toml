@@ -14,10 +14,11 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["missions"]
-pythonpath = ["missions/01-bigram/src", "missions/02-micrograd/src"]
+pythonpath = ["missions/01-bigram/src", "missions/02-micrograd/src", "missions/03-neural-bigram/src"]
 addopts = ["--import-mode=importlib"]
+markers = ["slow: trains on the full names.txt (tens of seconds)"]
 
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["missions/01-bigram/src", "missions/02-micrograd/src"]
+extraPaths = ["missions/01-bigram/src", "missions/02-micrograd/src", "missions/03-neural-bigram/src"]
