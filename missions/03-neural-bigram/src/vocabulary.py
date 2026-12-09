@@ -1,0 +1,18 @@
+"""Character vocabulary for the neural bigram (Mission 3, neural bigram in PyTorch)."""
+
+START = "."
+
+
+class Vocabulary:
+    """Maps each character to an integer index and back, with START (".") fixed at index 0.
+
+    The other characters are the distinct characters of the given names, lowercased and sorted,
+    numbered 1, 2, 3, ... in that order. Example: names ["emma"] give stoi = {".": 0, "a": 1, "e": 2, "m": 3}.
+    """
+
+    stoi: dict[str, int]
+    itos: dict[int, str]
+
+    def __init__(self, names: list[str]) -> None:
+        """Build stoi and itos from names: START at index 0, then the sorted distinct lowercased characters from index 1."""
+        self.stoi = {START: 0}
