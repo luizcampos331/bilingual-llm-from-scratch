@@ -17,3 +17,9 @@ class TestBuildDataset:
         xs, ys = build_dataset(["ama"], vocabulary)
         assert torch.equal(xs, torch.tensor([0, 1, 3, 1]))
         assert torch.equal(ys, torch.tensor([1, 3, 1, 0]))
+
+    def test_each_name_gives_one_more_pair_than_its_length(self):
+        """Given names ["emma", "ama"] (4 and 3 letters), expect len(xs) to be 5 + 4 = 9, because each name is wrapped with "." at both ends."""
+        vocabulary = Vocabulary(["emma"])
+        xs, _ = build_dataset(["emma", "ama"], vocabulary)
+        assert len(xs) == 9
