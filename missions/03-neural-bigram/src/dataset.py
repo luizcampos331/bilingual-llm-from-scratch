@@ -7,7 +7,7 @@ from vocabulary import START, Vocabulary
 def build_dataset(
     names: list[str], vocabulary: Vocabulary
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Return (xs, ys), two tensors with one entry per bigram of the names.
+    """Return (xs, ys), two 1-D int64 tensors with one entry per bigram.
 
     Each name is wrapped with START (".") at both ends, like Mission 1. For every consecutive pair,
     xs gets the index of the current character and ys gets the index of the next one. The indices

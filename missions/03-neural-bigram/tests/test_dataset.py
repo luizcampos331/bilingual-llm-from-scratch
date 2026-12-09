@@ -23,3 +23,12 @@ class TestBuildDataset:
         vocabulary = Vocabulary(["emma"])
         xs, _ = build_dataset(["emma", "ama"], vocabulary)
         assert len(xs) == 9
+
+    def test_xs_and_ys_are_int64_vectors(self):
+        """Given names ["emma"], expect xs and ys to have dtype torch.int64 and shape (5,)."""
+        vocabulary = Vocabulary(["emma"])
+        xs, ys = build_dataset(["emma"], vocabulary)
+        assert xs.dtype == torch.int64
+        assert ys.dtype == torch.int64
+        assert xs.shape == (5,)
+        assert ys.shape == (5,)
