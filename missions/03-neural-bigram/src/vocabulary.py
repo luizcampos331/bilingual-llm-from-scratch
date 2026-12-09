@@ -16,3 +16,9 @@ class Vocabulary:
     def __init__(self, names: list[str]) -> None:
         """Build stoi and itos from names: START at index 0, then the sorted distinct lowercased characters from index 1."""
         self.stoi = {START: 0}
+        chars = set[str]()
+        for name in names:
+            for char in name.lower():
+                chars.add(char)
+
+        self.stoi.update({char: i for i, char in enumerate(sorted(chars), start=1)})
