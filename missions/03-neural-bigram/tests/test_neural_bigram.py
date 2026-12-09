@@ -12,3 +12,13 @@ class TestOneHotEncode:
         """Given xs = [0, 2, 3, 3, 1] (int64) and vocab_size 4, expect one_hot_encode(xs, 4).dtype to be torch.float32."""
         xs = torch.tensor([0, 2, 3, 3, 1])
         assert one_hot_encode(xs, 4).dtype == torch.float32
+
+    def test_each_row_has_a_single_one_at_the_index_of_its_input(self):
+        """Given xs = [0, 2, 3, 3, 1] and vocab_size 4, expect the rows [[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 0, 0, 1], [0, 1, 0, 0]] (torch.equal; the dtype is already covered by test_output_is_float32)."""
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        assert torch.equal(
+            one_hot_encode(xs, 4),
+            torch.tensor(
+                [[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 0, 0, 1], [0, 1, 0, 0]]
+            ),
+        )
