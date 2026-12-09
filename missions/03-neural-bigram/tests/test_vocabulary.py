@@ -30,3 +30,9 @@ class TestVocabulary:
         """Given the names ["emma"], expect encode("M") and encode("m") to both be 3."""
         vocabulary = Vocabulary(["emma"])
         assert vocabulary.encode("M") == vocabulary.encode("m") == 3
+
+    def test_decode_returns_the_character_of_an_index(self):
+        """Given the names ["emma"], expect decode(2) to be "e" and decode(0) to be START (".")."""
+        vocabulary = Vocabulary(["emma"])
+        assert vocabulary.decode(2) == "e"
+        assert vocabulary.decode(0) == START

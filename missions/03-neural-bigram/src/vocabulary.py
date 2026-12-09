@@ -32,3 +32,7 @@ class Vocabulary:
     def encode(self, char: str) -> int:
         """Return the index of char, ignoring case."""
         return self.stoi[char.lower()]
+
+    def decode(self, index: int) -> str:
+        """Return the character stored at index."""
+        return self.itos[index]
