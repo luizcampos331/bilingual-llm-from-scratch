@@ -32,3 +32,12 @@ class TestSoftmax:
         assert torch.allclose(
             softmax(logits), torch.tensor([[0.175, 0.475, 0.175, 0.175]]), atol=0.001
         )
+
+    def test_every_row_sums_to_one(self):
+        """Given logits [[0.0, 1.0, 0.0, 0.0], [-0.3, 0.1, 0.0, 0.6], [2.0, 0.0, -1.0, 1.0]], expect each row of softmax(logits) to sum to 1, within 0.001."""
+        logits = torch.tensor(
+            [[0.0, 1.0, 0.0, 0.0], [-0.3, 0.1, 0.0, 0.6], [2.0, 0.0, -1.0, 1.0]]
+        )
+        assert torch.allclose(
+            softmax(logits).sum(dim=1), torch.tensor([1.0, 1.0, 1.0]), atol=0.001
+        )

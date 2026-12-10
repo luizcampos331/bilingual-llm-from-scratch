@@ -15,11 +15,11 @@ def one_hot_encode(xs: torch.Tensor, vocab_size: int) -> torch.Tensor:
 
 
 def softmax(logits: torch.Tensor) -> torch.Tensor:
-    """Return a single row of logits turned into probabilities.
+    """Return every row of logits turned into probabilities, so that each row sums to 1.
 
     Example: logits [[0, 1, 0, 0]] give about [[0.175, 0.475, 0.175, 0.175]].
     """
     counts = logits.exp()
-    row_sums = counts.sum()
+    row_sums = counts.sum(dim=1, keepdim=True)
     probs = counts / row_sums
     return probs
