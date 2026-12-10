@@ -12,3 +12,14 @@ def one_hot_encode(xs: torch.Tensor, vocab_size: int) -> torch.Tensor:
     [[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 0, 0, 1], [0, 1, 0, 0]].
     """
     return F.one_hot(xs, num_classes=vocab_size).float()
+
+
+def softmax(logits: torch.Tensor) -> torch.Tensor:
+    """Return a single row of logits turned into probabilities.
+
+    Example: logits [[0, 1, 0, 0]] give about [[0.175, 0.475, 0.175, 0.175]].
+    """
+    counts = logits.exp()
+    row_sums = counts.sum()
+    probs = counts / row_sums
+    return probs

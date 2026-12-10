@@ -1,5 +1,5 @@
 import torch
-from neural_bigram import one_hot_encode
+from neural_bigram import one_hot_encode, softmax
 
 
 class TestOneHotEncode:
@@ -21,4 +21,14 @@ class TestOneHotEncode:
             torch.tensor(
                 [[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 0, 0, 1], [0, 1, 0, 0]]
             ),
+        )
+
+
+class TestSoftmax:
+    def test_quiz_row_gives_the_expected_probabilities(self):
+        """Given logits [[0, 1, 0, 0]], expect softmax to return about [[0.175, 0.475, 0.175, 0.175]], within 0.001 of each value."""
+        logits = torch.tensor([[0, 1, 0, 0]])
+        print(logits)
+        assert torch.allclose(
+            softmax(logits), torch.tensor([[0.175, 0.475, 0.175, 0.175]]), atol=0.001
         )
