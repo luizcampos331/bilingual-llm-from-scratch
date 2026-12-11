@@ -53,3 +53,12 @@ class NeuralBigram:
         """Return the logits for every index in xs, one row per index and one column per token: row i is the row of W for xs[i]."""
         encoded = one_hot_encode(xs, self.W.shape[1])
         return encoded @ self.W
+
+    def loss(self, xs: torch.Tensor, ys: torch.Tensor) -> torch.Tensor:
+        """Return the mean negative log likelihood of ys under softmax(logits(xs)).
+
+        Example: with W all zeros, the five pairs of "emma" give ln 4, about 1.3863.
+        """
+        logits = self.logits(xs)
+        probs = softmax(logits)
+        return negative_log_likelihood(probs, ys)

@@ -108,3 +108,13 @@ class TestLogits:
         model = NeuralBigram(vocabulary)
         model.W = W
         assert torch.allclose(model.logits(xs), W[xs], atol=0.001)
+
+
+class TestLoss:
+    def test_w_of_zeros_gives_ln_4_on_emma(self):
+        """Given the vocabulary of ["emma"], W still all zeros, xs = [0, 2, 3, 3, 1] and ys = [2, 3, 3, 1, 0], expect loss(xs, ys) to be ln 4 (about 1.3863), within 0.001."""
+        vocabulary = Vocabulary(["emma"])
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        model = NeuralBigram(vocabulary)
+        assert torch.allclose(model.loss(xs, ys), torch.tensor(1.3863), atol=0.001)
