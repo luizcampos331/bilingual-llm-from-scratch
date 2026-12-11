@@ -79,3 +79,8 @@ class TestNeuralBigramWeights:
         """Given the vocabulary of ["emma"], expect every entry of NeuralBigram(vocabulary).W to be 0."""
         vocabulary = Vocabulary(["emma"])
         assert torch.all(NeuralBigram(vocabulary).W == 0)
+
+    def test_w_requires_grad(self):
+        """Given the vocabulary of ["emma"], expect NeuralBigram(vocabulary).W.requires_grad to be True."""
+        vocabulary = Vocabulary(["emma"])
+        assert NeuralBigram(vocabulary).W.requires_grad is True

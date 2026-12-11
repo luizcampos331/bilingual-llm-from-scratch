@@ -46,5 +46,5 @@ class NeuralBigram:
     W: torch.Tensor
 
     def __init__(self, vocabulary: Vocabulary) -> None:
-        """Create W full of zeros, with one row and one column per token of vocabulary."""
-        self.W = torch.zeros(vocabulary.size, vocabulary.size)
+        """Create W full of zeros, with one row and one column per token of vocabulary, and with requires_grad on."""
+        self.W = torch.zeros(vocabulary.size, vocabulary.size, requires_grad=True)
