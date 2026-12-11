@@ -2,6 +2,7 @@
 
 import torch
 import torch.nn.functional as F
+from vocabulary import Vocabulary
 
 
 def one_hot_encode(xs: torch.Tensor, vocab_size: int) -> torch.Tensor:
@@ -37,3 +38,13 @@ def negative_log_likelihood(probs: torch.Tensor, ys: torch.Tensor) -> torch.Tens
     target_prob = probs[torch.arange(len(ys)), ys]
     nll = -torch.log(target_prob)
     return nll.mean()
+
+
+class NeuralBigram:
+    """Bigram model whose parameters are one weight matrix W."""
+
+    W: torch.Tensor
+
+    def __init__(self, vocabulary: Vocabulary) -> None:
+        """Create W with one row and one column per token of vocabulary."""
+        self.W = torch.ones(vocabulary.size, vocabulary.size)

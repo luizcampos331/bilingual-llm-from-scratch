@@ -1,5 +1,11 @@
 import torch
-from neural_bigram import negative_log_likelihood, one_hot_encode, softmax
+from neural_bigram import (
+    NeuralBigram,
+    negative_log_likelihood,
+    one_hot_encode,
+    softmax,
+)
+from vocabulary import Vocabulary
 
 
 class TestOneHotEncode:
@@ -61,3 +67,10 @@ class TestNegativeLogLikelihood:
         assert torch.allclose(
             negative_log_likelihood(probs, ys), torch.tensor(1.244), atol=0.001
         )
+
+
+class TestNeuralBigramWeights:
+    def test_w_is_a_square_matrix_with_one_row_and_column_per_token(self):
+        """Given the vocabulary of ["emma"] (size 4), expect NeuralBigram(vocabulary).W.shape to be (4, 4)."""
+        vocabulary = Vocabulary(["emma"])
+        assert NeuralBigram(vocabulary).W.shape == (4, 4)
