@@ -50,6 +50,6 @@ class NeuralBigram:
         self.W = torch.zeros(vocabulary.size, vocabulary.size, requires_grad=True)
 
     def logits(self, xs: torch.Tensor) -> torch.Tensor:
-        """Return the logits for every index in xs, one row per index and one column per token."""
+        """Return the logits for every index in xs, one row per index and one column per token: row i is the row of W for xs[i]."""
         encoded = one_hot_encode(xs, self.W.shape[1])
         return encoded @ self.W

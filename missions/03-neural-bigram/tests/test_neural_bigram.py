@@ -92,3 +92,19 @@ class TestLogits:
         vocabulary = Vocabulary(["emma"])
         xs = torch.tensor([0, 2, 3, 3, 1])
         assert NeuralBigram(vocabulary).logits(xs).shape == (5, 4)
+
+    def test_each_row_is_the_row_of_w_for_its_input(self):
+        """Given the vocabulary of ["emma"], W set to [[0.1, 0.5, -0.2, 0.3], [0.0, 0.2, 0.4, -0.1], [-0.3, 0.1, 0.0, 0.6], [0.2, -0.4, 0.5, 0.1]] and xs = [0, 2, 3, 3, 1], expect logits(xs) to be the rows W[0], W[2], W[3], W[3], W[1], within 0.001."""
+        vocabulary = Vocabulary(["emma"])
+        W = torch.tensor(
+            [
+                [0.1, 0.5, -0.2, 0.3],
+                [0.0, 0.2, 0.4, -0.1],
+                [-0.3, 0.1, 0.0, 0.6],
+                [0.2, -0.4, 0.5, 0.1],
+            ]
+        )
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        model = NeuralBigram(vocabulary)
+        model.W = W
+        assert torch.allclose(model.logits(xs), W[xs], atol=0.001)
