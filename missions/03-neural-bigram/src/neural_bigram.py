@@ -23,3 +23,13 @@ def softmax(logits: torch.Tensor) -> torch.Tensor:
     row_sums = counts.sum(dim=1, keepdim=True)
     probs = counts / row_sums
     return probs
+
+
+def negative_log_likelihood(probs: torch.Tensor, ys: torch.Tensor) -> torch.Tensor:
+    """Return the negative log likelihood of a single row of probs: minus the log of the probability it gives to its target.
+
+    Example: probs [[0.175, 0.475, 0.175, 0.175]] and ys = [1] give about 0.744.
+    """
+    target_prob = probs[0, ys[0]]
+    print(-torch.log(target_prob))
+    return -torch.log(target_prob)

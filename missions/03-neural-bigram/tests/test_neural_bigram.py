@@ -1,5 +1,5 @@
 import torch
-from neural_bigram import one_hot_encode, softmax
+from neural_bigram import negative_log_likelihood, one_hot_encode, softmax
 
 
 class TestOneHotEncode:
@@ -40,4 +40,14 @@ class TestSoftmax:
         )
         assert torch.allclose(
             softmax(logits).sum(dim=1), torch.tensor([1.0, 1.0, 1.0]), atol=0.001
+        )
+
+
+class TestNegativeLogLikelihood:
+    def test_single_row_gives_minus_the_log_of_the_target_probability(self):
+        """Given probs [[0.175, 0.475, 0.175, 0.175]] and ys = [1], expect negative_log_likelihood to return about 0.744 (minus the log of 0.475), within 0.001."""
+        probs = torch.tensor([[0.175, 0.475, 0.175, 0.175]])
+        ys = torch.tensor([1])
+        assert torch.allclose(
+            negative_log_likelihood(probs, ys), torch.tensor(0.744), atol=0.001
         )
