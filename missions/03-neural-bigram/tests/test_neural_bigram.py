@@ -84,3 +84,11 @@ class TestNeuralBigramWeights:
         """Given the vocabulary of ["emma"], expect NeuralBigram(vocabulary).W.requires_grad to be True."""
         vocabulary = Vocabulary(["emma"])
         assert NeuralBigram(vocabulary).W.requires_grad is True
+
+
+class TestLogits:
+    def test_emma_inputs_give_a_five_by_four_matrix(self):
+        """Given the vocabulary of ["emma"] and xs = [0, 2, 3, 3, 1], expect NeuralBigram(vocabulary).logits(xs).shape to be (5, 4)."""
+        vocabulary = Vocabulary(["emma"])
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        assert NeuralBigram(vocabulary).logits(xs).shape == (5, 4)
