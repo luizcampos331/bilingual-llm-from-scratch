@@ -51,3 +51,13 @@ class TestNegativeLogLikelihood:
         assert torch.allclose(
             negative_log_likelihood(probs, ys), torch.tensor(0.744), atol=0.001
         )
+
+    def test_two_rows_give_the_mean_over_their_targets(self):
+        """Given probs [[0.175, 0.475, 0.175, 0.175], [0.175, 0.475, 0.175, 0.175]] and ys = [1, 0], expect negative_log_likelihood to return about 1.244, the mean of -log(0.475) and -log(0.175), within 0.001."""
+        probs = torch.tensor(
+            [[0.175, 0.475, 0.175, 0.175], [0.175, 0.475, 0.175, 0.175]]
+        )
+        ys = torch.tensor([1, 0])
+        assert torch.allclose(
+            negative_log_likelihood(probs, ys), torch.tensor(1.244), atol=0.001
+        )
