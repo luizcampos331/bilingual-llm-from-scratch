@@ -74,3 +74,8 @@ class TestNeuralBigramWeights:
         """Given the vocabulary of ["emma"] (size 4), expect NeuralBigram(vocabulary).W.shape to be (4, 4)."""
         vocabulary = Vocabulary(["emma"])
         assert NeuralBigram(vocabulary).W.shape == (4, 4)
+
+    def test_w_starts_as_zeros(self):
+        """Given the vocabulary of ["emma"], expect every entry of NeuralBigram(vocabulary).W to be 0."""
+        vocabulary = Vocabulary(["emma"])
+        assert torch.all(NeuralBigram(vocabulary).W == 0)
