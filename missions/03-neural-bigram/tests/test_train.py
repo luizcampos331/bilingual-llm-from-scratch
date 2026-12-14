@@ -41,3 +41,15 @@ class TestTrainStep:
         train_step(model, xs, ys, learning_rate)
         train_step(model, xs, ys, learning_rate)
         assert torch.allclose(model.W[0, 2], torch.tensor(0.0299), atol=0.001)
+
+    def test_returned_loss_includes_the_regularization_penalty(self):
+        """Given the vocabulary of ["emma"], a NeuralBigram(vocabulary) whose W is set to torch.ones(4, 4, requires_grad=True), xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0], learning_rate 0.1 and regularization_strength 0.01, expect train_step to return about 1.3963 (ln 4 plus the 0.01 penalty), within 0.001."""
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        model.W = torch.ones(4, 4, requires_grad=True)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        learning_rate = 0.1
+        regularization_strength = 0.01
+        loss = train_step(model, xs, ys, learning_rate, regularization_strength)
+        assert torch.allclose(loss, torch.tensor(1.3963), atol=0.001)
