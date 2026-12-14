@@ -7,5 +7,16 @@ from neural_bigram import NeuralBigram
 def train_step(
     model: NeuralBigram, xs: torch.Tensor, ys: torch.Tensor, learning_rate: float
 ) -> torch.Tensor:
-    """Return the loss of model on the pairs (xs[i], ys[i]), computed with the current W."""
-    return model.loss(xs, ys)
+    """Run one gradient descent step on model.W and return the loss computed before the update.
+
+    W moves by minus learning_rate times the gradient of the loss. Example: from a zero W on the
+    pairs of "emma" with learning_rate 0.1, the gradient at W[0, 2] is -0.15, so W[0, 2] becomes 0.015.
+    """
+    loss = model.loss(xs, ys)
+    model.W.grad = None
+    loss.backward()
+    grad = model.W.grad
+    if grad is None:
+        raise RuntimeError("loss.backward() did not fill W.grad")
+    model.W.data += -learning_rate * grad
+    return loss

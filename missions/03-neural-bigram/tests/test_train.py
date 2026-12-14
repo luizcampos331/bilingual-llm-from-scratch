@@ -14,3 +14,16 @@ class TestTrainStep:
         learning_rate = 0.1
         loss = train_step(model, xs, ys, learning_rate)
         assert torch.allclose(loss, torch.tensor(1.3863), atol=0.001)
+
+    def test_moves_w_against_its_gradient(self):
+        """Given the vocabulary of ["emma"], a new NeuralBigram(vocabulary), whose W starts as a 4x4 matrix of zeros, xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0] and learning_rate 0.1, expect W[0, 2] after one train_step to be 0.015, within 0.001.
+
+        The gradient of the loss at W[0, 2] is -0.15, so the step gives 0 - 0.1 * (-0.15) = 0.015.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        learning_rate = 0.1
+        train_step(model, xs, ys, learning_rate)
+        assert torch.allclose(model.W[0, 2], torch.tensor(0.015), atol=0.001)
