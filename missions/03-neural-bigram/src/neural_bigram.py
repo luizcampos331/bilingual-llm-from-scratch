@@ -2,7 +2,7 @@
 
 import torch
 import torch.nn.functional as F
-from vocabulary import Vocabulary
+from vocabulary import START, Vocabulary
 
 
 def one_hot_encode(xs: torch.Tensor, vocab_size: int) -> torch.Tensor:
@@ -44,10 +44,15 @@ class NeuralBigram:
     """Bigram model whose parameters are one weight matrix W."""
 
     W: torch.Tensor
+    vocabulary: Vocabulary
 
     def __init__(self, vocabulary: Vocabulary) -> None:
-        """Create W full of zeros, with one row and one column per token of vocabulary, and with requires_grad on."""
+        """Create W full of zeros, with one row and one column per token of vocabulary, and with requires_grad on.
+
+        Also keep vocabulary, which generate uses to turn drawn indices back into characters.
+        """
         self.W = torch.zeros(vocabulary.size, vocabulary.size, requires_grad=True)
+        self.vocabulary = vocabulary
 
     def logits(self, xs: torch.Tensor) -> torch.Tensor:
         """Return the logits for every index in xs, one row per index and one column per token: row i is the row of W for xs[i]."""
@@ -80,3 +85,21 @@ class NeuralBigram:
         probs = softmax(self.logits(torch.tensor([index])))
         next_index = torch.multinomial(probs, num_samples=1, generator=generator)
         return int(next_index)
+
+    def generate(self, generator: torch.Generator) -> str:
+        """Generate a name by drawing one token at a time with sample_next, starting after START ("."),
+        until START is drawn again, and return the characters drawn in between.
+
+        Example: with W all zeros except W[0, 2], W[2, 3], W[3, 1] and W[1, 0] = 10.0 on the vocabulary
+        of ["emma"], the chain "." -> "e" -> "m" -> "a" -> "." is almost certain, so it returns "ema".
+        """
+        index = self.vocabulary.encode(START)
+        name = ""
+
+        while True:
+            index = self.sample_next(index, generator)
+            if index == self.vocabulary.encode(START):
+                break
+            char = self.vocabulary.decode(index)
+            name += char
+        return name

@@ -150,3 +150,20 @@ class TestSampleNext:
         model.W[0, 2] = 10.0
         generator = torch.Generator().manual_seed(2147483647)
         assert sum(model.sample_next(0, generator) == 2 for _ in range(1000)) > 990
+
+
+class TestGenerate:
+    def test_follows_the_most_likely_chain_until_start(self):
+        """Given the vocabulary of ["emma"] (stoi = {".": 0, "a": 1, "e": 2, "m": 3}), a NeuralBigram(vocabulary) whose W is a 4x4 matrix of zeros except W[0, 2], W[2, 3], W[3, 1] and W[1, 0] = 10.0, and a torch.Generator seeded with 2147483647, expect generate(generator) to return "ema".
+
+        Those four entries make "." -> "e" -> "m" -> "a" -> "." the most likely chain, each step with probability about 0.99986.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        model.W = torch.zeros(4, 4)
+        model.W[0, 2] = 10.0
+        model.W[2, 3] = 10.0
+        model.W[3, 1] = 10.0
+        model.W[1, 0] = 10.0
+        generator = torch.Generator().manual_seed(2147483647)
+        assert model.generate(generator) == "ema"
