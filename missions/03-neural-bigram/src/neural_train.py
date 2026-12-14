@@ -9,7 +9,8 @@ def train_step(
 ) -> torch.Tensor:
     """Run one gradient descent step on model.W and return the loss computed before the update.
 
-    W moves by minus learning_rate times the gradient of the loss. Example: from a zero W on the
+    The gradient of the previous step is cleared first, so W moves by minus learning_rate times the
+    gradient of this step's loss only. Example: from a zero W on the
     pairs of "emma" with learning_rate 0.1, the gradient at W[0, 2] is -0.15, so W[0, 2] becomes 0.015.
     """
     loss = model.loss(xs, ys)

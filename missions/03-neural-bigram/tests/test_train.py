@@ -27,3 +27,17 @@ class TestTrainStep:
         learning_rate = 0.1
         train_step(model, xs, ys, learning_rate)
         assert torch.allclose(model.W[0, 2], torch.tensor(0.015), atol=0.001)
+
+    def test_second_step_uses_only_its_own_gradient(self):
+        """Given the vocabulary of ["emma"], a new NeuralBigram(vocabulary), whose W starts as a 4x4 matrix of zeros, xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0] and learning_rate 0.1, expect W[0, 2] after two train_steps to be 0.0299, within 0.001.
+
+        If train_step did not clear the gradient of the first step, the second step would add it again and W[0, 2] would be about 0.0449.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        learning_rate = 0.1
+        train_step(model, xs, ys, learning_rate)
+        train_step(model, xs, ys, learning_rate)
+        assert torch.allclose(model.W[0, 2], torch.tensor(0.0299), atol=0.001)
