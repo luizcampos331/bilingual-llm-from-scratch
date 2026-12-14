@@ -1,6 +1,7 @@
+import pytest
 import torch
 from neural_bigram import NeuralBigram
-from neural_train import train_step
+from neural_train import train, train_step
 from vocabulary import Vocabulary
 
 
@@ -53,3 +54,19 @@ class TestTrainStep:
         regularization_strength = 0.01
         loss = train_step(model, xs, ys, learning_rate, regularization_strength)
         assert torch.allclose(loss, torch.tensor(1.3963), atol=0.001)
+
+
+class TestTrain:
+    def test_returns_the_loss_of_each_step_in_order(self):
+        """Given the vocabulary of ["emma"], a new NeuralBigram(vocabulary), whose W starts as a 4x4 matrix of zeros, xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0], steps 3 and learning_rate 0.1, expect train to return the list [1.3863, 1.3733, 1.3605], each within 0.001.
+
+        These are the losses that three calls to train_step return, one after the other.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        steps = 3
+        learning_rate = 0.1
+        losses = train(model, xs, ys, steps, learning_rate)
+        assert losses == pytest.approx([1.3863, 1.3733, 1.3605], abs=0.001)

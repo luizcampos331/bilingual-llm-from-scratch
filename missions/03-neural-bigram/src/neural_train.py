@@ -28,3 +28,24 @@ def train_step(
         raise RuntimeError("loss.backward() did not fill W.grad")
     model.W.data += -learning_rate * grad
     return loss
+
+
+def train(
+    model: NeuralBigram,
+    xs: torch.Tensor,
+    ys: torch.Tensor,
+    steps: int,
+    learning_rate: float,
+) -> list[float]:
+    """Call train_step steps times and return the loss of each step as a Python float, in order.
+
+    Example: with W all zeros on the pairs of "emma", steps 3 and learning_rate 0.1, it returns
+    about [1.3863, 1.3733, 1.3605].
+    """
+    losses = []
+
+    for _ in range(steps):
+        loss = train_step(model, xs, ys, learning_rate)
+        losses.append(loss.item())
+
+    return losses
