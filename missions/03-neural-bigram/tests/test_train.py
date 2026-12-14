@@ -70,3 +70,16 @@ class TestTrain:
         learning_rate = 0.1
         losses = train(model, xs, ys, steps, learning_rate)
         assert losses == pytest.approx([1.3863, 1.3733, 1.3605], abs=0.001)
+
+    def test_passes_the_regularization_strength_to_each_step(self):
+        """Given the vocabulary of ["emma"], a NeuralBigram(vocabulary) whose W is set to torch.ones(4, 4, requires_grad=True), xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0], steps 1, learning_rate 0.1 and regularization_strength 0.01, expect train to return the list [1.3963] (ln 4 plus the 0.01 penalty), within 0.001."""
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        model.W = torch.ones(4, 4, requires_grad=True)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        steps = 1
+        learning_rate = 0.1
+        regularization_strength = 0.01
+        losses = train(model, xs, ys, steps, learning_rate, regularization_strength)
+        assert losses == pytest.approx([1.3963], abs=0.001)

@@ -36,16 +36,18 @@ def train(
     ys: torch.Tensor,
     steps: int,
     learning_rate: float,
+    regularization_strength: float = 0.0,
 ) -> list[float]:
     """Call train_step steps times and return the loss of each step as a Python float, in order.
 
-    Example: with W all zeros on the pairs of "emma", steps 3 and learning_rate 0.1, it returns
-    about [1.3863, 1.3733, 1.3605].
+    Each step gets the same learning_rate and regularization_strength. Example: with W all zeros
+    on the pairs of "emma", steps 3 and learning_rate 0.1, it returns about [1.3863, 1.3733, 1.3605].
+    With W all ones, steps 1 and regularization_strength 0.01, it returns about [1.3963].
     """
     losses = []
 
     for _ in range(steps):
-        loss = train_step(model, xs, ys, learning_rate)
+        loss = train_step(model, xs, ys, learning_rate, regularization_strength)
         losses.append(loss.item())
 
     return losses
