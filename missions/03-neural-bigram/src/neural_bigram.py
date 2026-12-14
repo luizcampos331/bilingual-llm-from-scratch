@@ -46,12 +46,15 @@ class NeuralBigram:
     W: torch.Tensor
     vocabulary: Vocabulary
 
-    def __init__(self, vocabulary: Vocabulary) -> None:
-        """Create W full of zeros, with one row and one column per token of vocabulary, and with requires_grad on.
+    def __init__(self, vocabulary: Vocabulary, device: str = "cpu") -> None:
+        """Create W full of zeros on device ("cpu" by default), with one row and one column per token of
+        vocabulary, and with requires_grad on. Example: device="mps" creates W on the GPU of a Mac.
 
         Also keep vocabulary, which generate uses to turn drawn indices back into characters.
         """
-        self.W = torch.zeros(vocabulary.size, vocabulary.size, requires_grad=True)
+        self.W = torch.zeros(
+            vocabulary.size, vocabulary.size, requires_grad=True, device=device
+        )
         self.vocabulary = vocabulary
 
     def logits(self, xs: torch.Tensor) -> torch.Tensor:
