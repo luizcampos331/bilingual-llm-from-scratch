@@ -1,5 +1,6 @@
 import pytest
 import torch
+from device import best_available_device
 from neural_bigram import NeuralBigram
 from vocabulary import Vocabulary
 
@@ -37,3 +38,11 @@ class TestDevice:
         model.W[0, 2] = 10.0
         generator = torch.Generator(device=device).manual_seed(2147483647)
         assert sum(model.sample_next(0, generator) == 2 for _ in range(1000)) > 990
+
+
+class TestBestAvailableDevice:
+    def test_picks_mps_on_a_mac_without_cuda(self, monkeypatch: pytest.MonkeyPatch):
+        """Given torch.cuda.is_available patched (with monkeypatch) to return False and torch.backends.mps.is_available patched to return True, expect best_available_device() to return "mps"."""
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+        monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+        assert best_available_device() == "mps"
