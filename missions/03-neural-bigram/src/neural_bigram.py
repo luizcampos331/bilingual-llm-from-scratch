@@ -69,3 +69,14 @@ class NeuralBigram:
         nll = negative_log_likelihood(probs, ys)
         penalty = regularization_strength * (self.W**2).mean()
         return nll + penalty
+
+    def sample_next(self, index: int, generator: torch.Generator) -> int:
+        """Draw the index of the token that comes after the token at index, using generator.
+
+        Each index is drawn with its probability in softmax of the row of W for index. Example: with
+        W all zeros except W[0, 2] = 10.0, index 2 has probability about 0.99986 after index 0, so
+        more than 990 of 1000 draws after 0 return 2.
+        """
+        probs = softmax(self.logits(torch.tensor([index])))
+        next_index = torch.multinomial(probs, num_samples=1, generator=generator)
+        return int(next_index)

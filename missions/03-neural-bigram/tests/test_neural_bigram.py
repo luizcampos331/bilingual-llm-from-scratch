@@ -136,3 +136,17 @@ class TestLoss:
             torch.tensor(1.3963),
             atol=0.001,
         )
+
+
+class TestSampleNext:
+    def test_draws_the_index_that_has_almost_all_the_probability(self):
+        """Given the vocabulary of ["emma"], a NeuralBigram(vocabulary) whose W is a 4x4 matrix of zeros except W[0, 2] = 10.0, and a torch.Generator seeded with 2147483647, expect more than 990 of 1000 calls to sample_next(0, generator) to return 2.
+
+        After softmax, row 0 gives index 2 a probability of about 0.99986 and each other index about 0.00005.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        model.W = torch.zeros(4, 4)
+        model.W[0, 2] = 10.0
+        generator = torch.Generator().manual_seed(2147483647)
+        assert sum(model.sample_next(0, generator) == 2 for _ in range(1000)) > 990
