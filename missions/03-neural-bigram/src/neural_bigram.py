@@ -84,8 +84,11 @@ class NeuralBigram:
         Each index is drawn with its probability in softmax of the row of W for index. Example: with
         W all zeros except W[0, 2] = 10.0, index 2 has probability about 0.99986 after index 0, so
         more than 990 of 1000 draws after 0 return 2.
+
+        It works with W on "cpu" or on "mps", as long as generator is on the same device as W
+        (for W on "mps", a torch.Generator(device="mps")).
         """
-        probs = softmax(self.logits(torch.tensor([index])))
+        probs = softmax(self.logits(torch.tensor([index], device=self.W.device)))
         next_index = torch.multinomial(probs, num_samples=1, generator=generator)
         return int(next_index)
 
