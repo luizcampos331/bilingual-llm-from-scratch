@@ -46,3 +46,11 @@ class TestBestAvailableDevice:
         monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
         monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
         assert best_available_device() == "mps"
+
+    def test_picks_cuda_on_a_machine_with_an_nvidia_card(
+        self, monkeypatch: pytest.MonkeyPatch
+    ):
+        """Given torch.cuda.is_available patched (with monkeypatch) to return True and torch.backends.mps.is_available patched to return False, expect best_available_device() to return "cuda"."""
+        monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+        monkeypatch.setattr(torch.backends.mps, "is_available", lambda: False)
+        assert best_available_device() == "cuda"
