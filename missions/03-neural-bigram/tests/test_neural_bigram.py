@@ -118,3 +118,21 @@ class TestLoss:
         ys = torch.tensor([2, 3, 3, 1, 0])
         model = NeuralBigram(vocabulary)
         assert torch.allclose(model.loss(xs, ys), torch.tensor(1.3863), atol=0.001)
+
+    def test_w_of_ones_adds_the_regularization_strength(self):
+        """Given the vocabulary of ["emma"], a NeuralBigram(vocabulary) with every entry of W set to 1, xs = [0, 2, 3, 3, 1], ys = [2, 3, 3, 1, 0] and regularization_strength 0.01, expect loss(xs, ys, regularization_strength) to be ln 4 + 0.01 (about 1.3963), within 0.001.
+
+        With every logit equal to 1, the probabilities are still 1/4 each, so the part from the predictions is still ln 4.
+        The penalty is 0.01 times the mean of the squares of W, which is 1, so it adds 0.01.
+        """
+        vocabulary = Vocabulary(["emma"])
+        model = NeuralBigram(vocabulary)
+        model.W = torch.ones(4, 4)
+        xs = torch.tensor([0, 2, 3, 3, 1])
+        ys = torch.tensor([2, 3, 3, 1, 0])
+        regularization_strength = 0.01
+        assert torch.allclose(
+            model.loss(xs, ys, regularization_strength),
+            torch.tensor(1.3963),
+            atol=0.001,
+        )
